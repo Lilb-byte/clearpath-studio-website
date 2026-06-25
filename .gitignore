@@ -1,2 +1,6 @@
 .DS_Store
 *.log
+
+# Node deps for the mockup screenshot tooling (regenerate with: cd mockups && npm install)
+node_modules/
+mockups/node_modules/

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Cutting Room — Sandton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0C0C0E; --bg2:#141318; --gold:#C9A24B; --gold-2:#E7C97A;
+    --cream:#EFE9DD; --muted:#9A968D; --line:#262229;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--cream);-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 44px}
+  .gold{color:var(--gold-2)}
+  .eyebrow{color:var(--gold);letter-spacing:.34em;font-size:.74rem;font-weight:600;text-transform:uppercase}
+  /* nav */
+  header{position:sticky;top:0;z-index:10;background:rgba(12,12,14,.86);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+  .brand{display:flex;align-items:center;gap:13px}
+  .brand .mk{width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center}
+  .brand .mk svg{width:22px;height:22px;color:var(--gold-2)}
+  .brand b{font-family:'Playfair Display';font-weight:700;font-size:1.4rem;letter-spacing:.02em}
+  .brand span{display:block;color:var(--gold);font-size:.6rem;letter-spacing:.34em;font-weight:600}
+  .nav nav{display:flex;gap:32px;align-items:center}
+  .nav nav a{color:#CFC9BC;text-decoration:none;font-size:.86rem;letter-spacing:.05em;font-weight:400}
+  .book{border:1.4px solid var(--gold);color:var(--gold-2);padding:12px 24px;border-radius:2px;letter-spacing:.12em;font-size:.76rem;font-weight:600;text-transform:uppercase}
+  /* hero */
+  .hero{position:relative;min-height:520px;display:flex;align-items:center;
+     background:
+      radial-gradient(1100px 480px at 78% 12%,rgba(201,162,75,.16),transparent 60%),
+      linear-gradient(180deg,#0C0C0E,#141318 80%)}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:78px 44px}
+  .hero h1{font-size:4.6rem;font-weight:800;line-height:1.02;margin:18px 0 22px;letter-spacing:.01em}
+  .hero p{color:var(--muted);font-size:1.12rem;line-height:1.7;max-width:30rem;margin-bottom:34px;font-weight:300}
+  .hero .btns{display:flex;gap:16px}
+  .btn-g{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#191307;padding:16px 32px;border-radius:2px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;text-decoration:none}
+  .btn-o{border:1.4px solid #3a3540;color:var(--cream);padding:15px 30px;border-radius:2px;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;text-decoration:none}
+  .frame{aspect-ratio:4/5;border:1px solid var(--gold);border-radius:3px;padding:12px;position:relative}
+  .frame .pic{height:100%;border-radius:2px;background:
+     linear-gradient(160deg,#1d1a22,#0e0d11 70%),
+     repeating-linear-gradient(45deg,rgba(201,162,75,.05) 0 14px,transparent 14px 28px);
+     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative;overflow:hidden}
+  .frame .pic .scis{width:70px;height:70px;color:var(--gold);opacity:.8}
+  .frame .pic .est{font-family:'Playfair Display';font-style:italic;color:var(--gold-2);font-size:1.1rem}
+  .frame .corner{position:absolute;width:18px;height:18px;border:1.4px solid var(--gold)}
+  .frame .c1{top:4px;left:4px;border-right:0;border-bottom:0}.frame .c2{top:4px;right:4px;border-left:0;border-bottom:0}
+  .frame .c3{bottom:4px;left:4px;border-right:0;border-top:0}.frame .c4{bottom:4px;right:4px;border-left:0;border-top:0}
+  /* services / price list */
+  section.pad{padding:90px 0}
+  .center{text-align:center;max-width:42rem;margin:0 auto 54px}
+  .center h2{font-size:3rem;font-weight:700;margin-top:10px}
+  .pricelist{display:grid;grid-template-columns:1fr 1fr;gap:14px 56px;max-width:880px;margin:0 auto}
+  .pl{display:flex;align-items:baseline;gap:14px;padding:18px 0;border-bottom:1px dashed #2b2731}
+  .pl .nm{font-family:'Playfair Display';font-size:1.32rem;color:var(--cream)}
+  .pl .ds{font-size:.8rem;color:var(--muted);font-weight:300}
+  .pl .dots{flex:1;border-bottom:1px dotted #3a3540;transform:translateY(-4px)}
+  .pl .pr{font-family:'Playfair Display';font-size:1.32rem;color:var(--gold-2);font-weight:700}
+  /* band */
+  .band{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .band .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:56px 44px;text-align:center}
+  .band .n{font-family:'Playfair Display';font-size:3rem;font-weight:800;color:var(--gold-2)}
+  .band .l{color:var(--muted);letter-spacing:.16em;font-size:.74rem;text-transform:uppercase;margin-top:6px}
+  /* hours / cta */
+  .cta{background:radial-gradient(800px 360px at 50% 0,rgba(201,162,75,.14),transparent 60%)}
+  .cta .wrap{text-align:center;padding:84px 44px}
+  .cta h2{font-size:3.2rem;font-weight:800;margin-bottom:14px}
+  .cta p{color:var(--muted);font-weight:300;font-size:1.08rem;margin-bottom:30px}
+  .hours{display:inline-flex;gap:34px;color:#CFC9BC;font-size:.92rem;margin-bottom:34px;flex-wrap:wrap;justify-content:center}
+  .hours b{color:var(--gold-2);font-family:'Jost';font-weight:600;display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;font-weight:300}
+  footer .wrap{padding:30px 44px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.5 15.5M20 20L8.5 8.5" stroke-linecap="round"/></svg></div>
+      <div><b>The Cutting Room</b><span>SANDTON</span></div>
+    </div>
+    <nav>
+      <a href="#">Services</a><a href="#">Prices</a><a href="#">Gallery</a><a href="#">Our Barbers</a>
+      <a href="#" class="book">Book Online</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Est. 2017 · Nelson Mandela Square</span>
+      <h1>A proper cut,<br>done <span class="gold">properly.</span></h1>
+      <p>Sandton's premium barbershop for the modern gentleman. Skin fades, hot-towel shaves and beard sculpting — by appointment, no rush.</p>
+      <div class="btns">
+        <a href="#" class="btn-g">Book an Appointment</a>
+        <a href="#" class="btn-o">View Price List</a>
+      </div>
+    </div>
+    <div class="frame">
+      <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      <div class="pic">
+        <svg class="scis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.5 15.5M20 20L8.5 8.5" stroke-linecap="round"/></svg>
+        <div class="est">— Walk in. Stand out. —</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad wrap">
+  <div class="center">
+    <span class="eyebrow">The Menu</span>
+    <h2>Services & Pricing</h2>
+  </div>
+  <div class="pricelist">
+    <div class="pl"><div><div class="nm">Signature Cut</div><div class="ds">Consultation, cut & style</div></div><span class="dots"></span><span class="pr">R220</span></div>
+    <div class="pl"><div><div class="nm">Skin Fade</div><div class="ds">Precision fade, any grade</div></div><span class="dots"></span><span class="pr">R250</span></div>
+    <div class="pl"><div><div class="nm">Hot-Towel Shave</div><div class="ds">Traditional cut-throat</div></div><span class="dots"></span><span class="pr">R200</span></div>
+    <div class="pl"><div><div class="nm">Beard Sculpt</div><div class="ds">Trim, line-up & oil</div></div><span class="dots"></span><span class="pr">R160</span></div>
+    <div class="pl"><div><div class="nm">Cut & Beard Combo</div><div class="ds">The full treatment</div></div><span class="dots"></span><span class="pr">R350</span></div>
+    <div class="pl"><div><div class="nm">Father & Son</div><div class="ds">Two cuts, one slot</div></div><span class="dots"></span><span class="pr">R380</span></div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div><div class="n">4.9★</div><div class="l">Google rating</div></div>
+    <div><div class="n">6</div><div class="l">Master barbers</div></div>
+    <div><div class="n">7 days</div><div class="l">Open all week</div></div>
+  </div>
+</div>
+
+<section class="cta">
+  <div class="wrap">
+    <span class="eyebrow">Reserve Your Chair</span>
+    <h2>Book in 30 seconds.</h2>
+    <p>Pick your barber, pick your time. Confirmation by SMS.</p>
+    <div class="hours">
+      <div><b>Mon – Fri</b>09:00 – 19:00</div>
+      <div><b>Saturday</b>08:00 – 17:00</div>
+      <div><b>Sunday</b>09:00 – 14:00</div>
+    </div>
+    <div><a href="#" class="btn-g">Book Online Now</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 The Cutting Room · Nelson Mandela Square, Sandton</div>
+    <div>bookings@thecuttingroom.co.za · 010 555 0199</div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bongani Roofing & Waterproofing — Sandton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2545; --navy-2:#13325c; --orange:#FF6A00; --orange-d:#E25C00;
+    --ink:#0E1726; --muted:#5A6B82; --line:#E2E8F0; --bg:#F4F7FB;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.disp{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  /* nav */
+  header{background:var(--navy);position:sticky;top:0;z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo .mark{width:42px;height:42px;background:var(--orange);border-radius:9px;display:grid;place-items:center}
+  .logo .mark svg{width:24px;height:24px}
+  .logo b{font-family:'Barlow Condensed';font-weight:800;color:#fff;font-size:1.55rem;line-height:1;text-transform:uppercase}
+  .logo span{display:block;color:#9DB4D4;font-size:.62rem;letter-spacing:.22em;font-family:'Inter';font-weight:600}
+  .nav nav{display:flex;gap:30px;align-items:center}
+  .nav nav a{color:#C7D6EC;text-decoration:none;font-weight:600;font-size:.86rem}
+  .nav .cta{background:var(--orange);color:#fff;padding:13px 26px;border-radius:8px;font-family:'Barlow Condensed';font-weight:700;font-size:1rem;letter-spacing:.03em}
+  /* hero */
+  .hero{position:relative;background:linear-gradient(115deg,var(--navy) 0%,var(--navy-2) 58%,#1c4886 100%);color:#fff;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;background:radial-gradient(circle,rgba(255,106,0,.28),transparent 65%);filter:blur(10px)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding-top:64px;padding-bottom:64px;position:relative;z-index:2}
+  .badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:8px 16px;border-radius:99px;font-size:.74rem;font-weight:600;letter-spacing:.08em;color:#CFE0F5;margin-bottom:24px}
+  .badge i{width:8px;height:8px;border-radius:99px;background:#2BD17E;display:inline-block}
+  .hero h1{font-size:4.4rem;font-weight:800;line-height:.95;margin-bottom:22px}
+  .hero h1 em{color:var(--orange);font-style:normal}
+  .hero p{font-size:1.16rem;color:#BFD0E8;line-height:1.6;max-width:30rem;margin-bottom:34px}
+  .hero .btns{display:flex;gap:16px;align-items:center}
+  .btn-o{background:var(--orange);color:#fff;padding:17px 34px;border-radius:9px;font-family:'Barlow Condensed';font-weight:700;font-size:1.18rem;letter-spacing:.03em;text-decoration:none;box-shadow:0 12px 30px rgba(255,106,0,.34)}
+  .btn-ghost{color:#fff;border:1.6px solid rgba(255,255,255,.3);padding:16px 30px;border-radius:9px;font-family:'Barlow Condensed';font-weight:700;font-size:1.18rem;text-decoration:none}
+  .hero-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:14px;backdrop-filter:blur(4px)}
+  .hero-img{height:330px;border-radius:12px;background:
+     linear-gradient(135deg,rgba(11,37,69,.1),rgba(11,37,69,.55)),
+     repeating-linear-gradient(125deg,#2a5085 0 26px,#28497a 26px 52px);
+     position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:22px}
+  .hero-img .roof{position:absolute;inset:0;background:
+     linear-gradient(180deg,transparent 38%,rgba(255,106,0,.0) 38%,rgba(255,106,0,.12) 100%);}
+  .hero-img .tag{position:relative;background:#fff;color:var(--navy);padding:11px 16px;border-radius:9px;font-weight:700;font-size:.82rem;display:flex;align-items:center;gap:10px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .hero-img .tag svg{width:20px;height:20px;color:var(--orange)}
+  /* trust strip */
+  .trust{background:var(--orange);color:#fff}
+  .trust .wrap{display:flex;justify-content:space-between;gap:20px;padding:18px 40px;flex-wrap:wrap}
+  .trust div{display:flex;align-items:center;gap:11px;font-weight:700;font-size:.95rem}
+  .trust svg{width:21px;height:21px}
+  /* services */
+  section.pad{padding:84px 0}
+  .eyebrow{color:var(--orange);font-weight:700;letter-spacing:.16em;font-size:.8rem;font-family:'Inter'}
+  .h2{font-size:2.9rem;font-weight:800;margin:10px 0 14px;color:var(--navy)}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:38rem;line-height:1.6}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px}
+  .card{border:1px solid var(--line);border-radius:16px;padding:32px 28px;background:#fff;box-shadow:0 6px 22px rgba(11,37,69,.06);transition:.2s}
+  .card .ic{width:58px;height:58px;border-radius:13px;background:var(--navy);display:grid;place-items:center;margin-bottom:20px}
+  .card .ic svg{width:28px;height:28px;color:var(--orange)}
+  .card h3{font-size:1.5rem;color:var(--navy);margin-bottom:9px}
+  .card p{color:var(--muted);font-size:.96rem;line-height:1.58}
+  .card ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+  .card li{font-size:.9rem;color:#3c4d63;display:flex;gap:9px;align-items:center}
+  .card li::before{content:"";width:7px;height:7px;background:var(--orange);border-radius:99px}
+  /* stats band */
+  .band{background:var(--navy);color:#fff}
+  .band .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:54px 40px;text-align:center}
+  .band .n{font-family:'Barlow Condensed';font-weight:800;font-size:3.4rem;color:var(--orange);line-height:1}
+  .band .l{color:#A9BFDC;font-size:.86rem;font-weight:600;margin-top:6px}
+  /* cta */
+  .cta-final{background:linear-gradient(120deg,#FF6A00,#E25C00);color:#fff}
+  .cta-final .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:60px 40px;flex-wrap:wrap}
+  .cta-final h2{font-size:2.9rem;font-weight:800;line-height:1;max-width:24rem}
+  .cta-final p{color:#FFE6D2;margin-top:10px;font-size:1.05rem}
+  .cta-final .box{background:#fff;color:var(--navy);border-radius:14px;padding:30px;min-width:300px}
+  .cta-final .box .ph{font-family:'Barlow Condensed';font-weight:800;font-size:2.2rem;color:var(--navy);line-height:1}
+  .cta-final .box .btn-o{display:block;text-align:center;margin-top:16px}
+  footer{background:#081a31;color:#7E93B2;font-size:.85rem}
+  footer .wrap{padding:34px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 11l9-7 9 7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9h14v-9" stroke-linecap="round"/></svg></div>
+      <div><b>Bongani Roofing</b><span>& WATERPROOFING · SANDTON</span></div>
+    </div>
+    <nav>
+      <a href="#">Services</a><a href="#">Projects</a><a href="#">About</a><a href="#">Reviews</a>
+      <a href="#" class="cta">Get a Free Quote</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge"><i></i>Trusted across Gauteng since 2009</span>
+      <h1>Roofs built to<br><em>last the storm.</em></h1>
+      <p>Leak repairs, full re-roofing and waterproofing for homes and businesses in Sandton and the greater Joburg north. Honest quotes, guaranteed workmanship.</p>
+      <div class="btns">
+        <a href="#" class="btn-o">Get a Free Quote</a>
+        <a href="#" class="btn-ghost">Call 011 234 5678</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-img">
+        <div class="roof"></div>
+        <div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9"/></svg>10-Year Workmanship Guarantee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>Fully insured & SAQA-compliant</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 2v20M2 12h20" stroke-linecap="round"/></svg>Free on-site inspections</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 6v6l4 2" stroke-linecap="round"/><circle cx="12" cy="12" r="9"/></svg>24/7 emergency leak callouts</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>500+ roofs completed</div>
+  </div>
+</div>
+
+<section class="pad wrap">
+  <span class="eyebrow">WHAT WE DO</span>
+  <h2 class="h2">Complete roofing & waterproofing</h2>
+  <p class="lead">From a single cracked tile to a full commercial re-roof — one team, one accountable quote, no surprises.</p>
+  <div class="grid3">
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7M5 10v9h14v-9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Re-Roofing & Repairs</h3>
+      <p>Tile, IBR and concrete roofing replaced or repaired by qualified installers.</p>
+      <ul><li>Storm damage repair</li><li>Tile & sheet replacement</li><li>Ridge & flashing work</li></ul>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2s7 7 7 12a7 7 0 11-14 0c0-5 7-12 7-12z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Waterproofing</h3>
+      <p>Torch-on membranes and liquid systems for flat roofs, balconies and parapets.</p>
+      <ul><li>Flat-roof systems</li><li>Damp & leak sealing</li><li>Gutter waterproofing</li></ul>
+    </div>
+    <div class="card">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M6 21V8l6-4 6 4v13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>Commercial Roofing</h3>
+      <p>Factories, warehouses and complexes — scheduled around your operating hours.</p>
+      <ul><li>Large-span IBR</li><li>Maintenance contracts</li><li>Compliance sign-off</li></ul>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div><div class="n">15+</div><div class="l">Years in business</div></div>
+    <div><div class="n">500+</div><div class="l">Roofs completed</div></div>
+    <div><div class="n">10yr</div><div class="l">Workmanship guarantee</div></div>
+    <div><div class="n">4.9★</div><div class="l">Average review rating</div></div>
+  </div>
+</div>
+
+<section class="cta-final">
+  <div class="wrap">
+    <div>
+      <h2>Get your free roof inspection.</h2>
+      <p>We'll assess, photograph and quote — usually within 48 hours.</p>
+    </div>
+    <div class="box">
+      <div style="font-weight:700;font-size:.8rem;letter-spacing:.05em;color:var(--muted)">CALL US TODAY</div>
+      <div class="ph">011 234 5678</div>
+      <a href="#" class="btn-o">Request a Quote Online</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Bongani Roofing & Waterproofing · Sandton, Johannesburg</div>
+    <div>info@bonganiroofing.co.za · 011 234 5678</div>
+  </div>
+</footer>
+</body>
+</html>

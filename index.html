@@ -258,6 +258,45 @@
       border-radius: 12px;
     }
 
+    /* ── Portfolio screenshot frame (browser chrome) ── */
+    .shot {
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      background: #0D1420;
+      box-shadow: 0 18px 50px rgba(0,0,0,.45);
+      transition: transform var(--duration) var(--ease),
+                  box-shadow var(--duration) var(--ease),
+                  border-color var(--duration);
+    }
+    .group:hover .shot {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 70px rgba(0,0,0,.6);
+      border-color: rgba(249,115,22,.38);
+    }
+    .shot-bar {
+      display: flex; align-items: center; gap: 7px;
+      padding: 10px 14px; background: #141C2E;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .shot-bar .d { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .shot-bar .d-r { background: #FF5F57; }
+    .shot-bar .d-y { background: #FEBC2E; }
+    .shot-bar .d-g { background: #28C840; }
+    .shot-url {
+      margin-left: 10px; font-size: 11px; font-family: 'Inter', sans-serif;
+      color: rgba(255,255,255,.34); letter-spacing: .01em;
+    }
+    .shot-view { aspect-ratio: 16 / 10; overflow: hidden; background: #0D1420; }
+    .shot-view img {
+      width: 100%; height: 100%; display: block;
+      object-fit: cover; object-position: top center;
+      transition: object-position 3s var(--ease);
+    }
+    .group:hover .shot-view img { object-position: bottom center; }
+    @media (prefers-reduced-motion: reduce) {
+      .shot-view img { transition: none; }
+    }
+
     /* ── Comparison table ── */
     .compare-yes { color: #22C55E; font-weight: 600; }
     .compare-no  { color: #94A3B8; }
@@ -449,20 +488,20 @@
     <!-- Trust stats -->
     <div class="flex flex-wrap gap-x-10 gap-y-4 mt-14 pt-10 border-t border-white/10 reveal reveal-d4">
       <div>
-        <div class="stat-n text-white stat-counter" data-target="47">0+</div>
-        <div class="text-white/40 text-sm mt-1 font-medium">Sites Launched</div>
-      </div>
-      <div>
         <div class="stat-n text-white">7</div>
-        <div class="text-white/40 text-sm mt-1 font-medium">Days to Live</div>
+        <div class="text-white/40 text-sm mt-1 font-medium">Day Turnaround</div>
       </div>
       <div>
-        <div class="stat-n text-white">$0</div>
+        <div class="stat-n text-white">1</div>
+        <div class="text-white/40 text-sm mt-1 font-medium">Fixed Price, No Surprises</div>
+      </div>
+      <div>
+        <div class="stat-n text-white">R0</div>
         <div class="text-white/40 text-sm mt-1 font-medium">Hidden Fees</div>
       </div>
       <div>
         <div class="stat-n text-white">100%</div>
-        <div class="text-white/40 text-sm mt-1 font-medium">Fixed Pricing</div>
+        <div class="text-white/40 text-sm mt-1 font-medium">Site Ownership — Yours</div>
       </div>
     </div>
   </div>
@@ -644,8 +683,8 @@
 
         <div class="flex items-baseline gap-1 mb-6">
           <!-- PLACEHOLDER — update price -->
-          <span class="font-display font-900 text-5xl text-ink-900" style="letter-spacing:-.03em;">$1,497</span>
-          <span class="text-slate-400 text-sm">one-time</span>
+          <span class="font-display font-900 text-5xl text-ink-900" style="letter-spacing:-.03em;">R1,499</span>
+          <span class="text-slate-400 text-sm">once-off + R150/mo</span>
         </div>
 
         <ul class="space-y-3 mb-9" role="list">
@@ -700,7 +739,7 @@
 
         <div class="flex items-baseline gap-1 mb-6">
           <!-- PLACEHOLDER — update price -->
-          <span class="font-display font-900 text-5xl text-white" style="letter-spacing:-.03em;">$99</span>
+          <span class="font-display font-900 text-5xl text-white" style="letter-spacing:-.03em;">R299</span>
           <span class="text-white/40 text-sm">/month · cancel anytime</span>
         </div>
 
@@ -833,9 +872,9 @@
                 <td class="px-4 py-4 text-center compare-yes">✓ Included</td>
               </tr>
               <tr class="hover:bg-slate-50 transition-colors">
-                <td class="px-6 py-4 text-ink-900 font-medium">Fixed, predictable price</td>
-                <td class="px-4 py-4 text-center compare-no">Ongoing monthly fees</td>
-                <td class="px-4 py-4 text-center compare-yes">✓ One price</td>
+                <td class="px-6 py-4 text-ink-900 font-medium">Transparent, upfront pricing</td>
+                <td class="px-4 py-4 text-center compare-no">Hidden add-on costs</td>
+                <td class="px-4 py-4 text-center compare-yes">✓ Flat &amp; clear</td>
               </tr>
               <tr class="hover:bg-slate-50 transition-colors">
                 <td class="px-6 py-4 text-ink-900 font-medium">You own the site</td>
@@ -883,57 +922,74 @@
       <p class="text-white/50 text-lg max-w-xl mx-auto">Every site below went from zero (or broken) to live and working in 7 days.</p>
     </div>
 
-    <!-- Portfolio grid — PLACEHOLDER images, swap with real screenshots -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
-      <div class="reveal reveal-d1 group">
-        <div class="shimmer aspect-[4/3] mb-4 flex items-center justify-center" aria-label="Portfolio placeholder 1 — replace with real screenshot">
-          <div class="text-center text-white/20 text-xs px-4">
-            <svg class="w-8 h-8 mx-auto mb-2 opacity-40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-            Portfolio screenshot 1<br/>(replace me)
-          </div>
-        </div>
-        <p class="font-display font-700 text-white text-base">Martinez Roofing Co.</p>
-        <p class="text-white/40 text-xs mt-1">Contractor · 40% more quote requests</p>
-      </div>
+    <!-- Illustrative disclaimer -->
+    <p class="text-center text-white/30 text-xs italic mb-8 -mt-8 reveal">*Example projects illustrating the style and result we deliver.*</p>
 
-      <div class="reveal reveal-d2 group">
-        <div class="shimmer aspect-[4/3] mb-4 flex items-center justify-center" aria-label="Portfolio placeholder 2 — replace with real screenshot">
-          <div class="text-center text-white/20 text-xs px-4">
-            <svg class="w-8 h-8 mx-auto mb-2 opacity-40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-            Portfolio screenshot 2<br/>(replace me)
-          </div>
-        </div>
-        <p class="font-display font-700 text-white text-base">Kingston Barbershop</p>
-        <p class="text-white/40 text-xs mt-1">Barber · Online booking launched</p>
-      </div>
+    <!-- Portfolio grid — retina screenshots of example mockup sites (built in /mockups) -->
+    <div class="grid sm:grid-cols-2 gap-6 mb-16">
 
-      <div class="reveal reveal-d3 group">
-        <div class="shimmer aspect-[4/3] mb-4 flex items-center justify-center" aria-label="Portfolio placeholder 3 — replace with real screenshot">
-          <div class="text-center text-white/20 text-xs px-4">
-            <svg class="w-8 h-8 mx-auto mb-2 opacity-40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-            Portfolio screenshot 3<br/>(replace me)
+      <figure class="reveal reveal-d1 group m-0">
+        <div class="shot">
+          <div class="shot-bar"><span class="d d-r"></span><span class="d d-y"></span><span class="d d-g"></span><span class="shot-url">bonganiroofing.co.za</span></div>
+          <div class="shot-view">
+            <img src="images/portfolio-1.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="Example website design for Bongani Roofing & Waterproofing, a Sandton contractor" />
           </div>
         </div>
-        <p class="font-display font-700 text-white text-base">Clean Sweep Cleaning</p>
-        <p class="text-white/40 text-xs mt-1">Cleaning service · Ranking locally</p>
-      </div>
+        <figcaption>
+          <p class="font-display font-700 text-white text-base mt-4">Bongani Roofing &amp; Waterproofing</p>
+          <p class="text-white/40 text-xs mt-1">Contractor · Local Sandton service</p>
+        </figcaption>
+      </figure>
 
-      <div class="reveal reveal-d4 group">
-        <div class="shimmer aspect-[4/3] mb-4 flex items-center justify-center" aria-label="Portfolio placeholder 4 — replace with real screenshot">
-          <div class="text-center text-white/20 text-xs px-4">
-            <svg class="w-8 h-8 mx-auto mb-2 opacity-40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-            Portfolio screenshot 4<br/>(replace me)
+      <figure class="reveal reveal-d2 group m-0">
+        <div class="shot">
+          <div class="shot-bar"><span class="d d-r"></span><span class="d d-y"></span><span class="d d-g"></span><span class="shot-url">thecuttingroom.co.za</span></div>
+          <div class="shot-view">
+            <img src="images/portfolio-2.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="Example website design for The Cutting Room Sandton, a premium barbershop" />
           </div>
         </div>
-        <p class="font-display font-700 text-white text-base">Rivera Auto Repair</p>
-        <p class="text-white/40 text-xs mt-1">Auto shop · New customers weekly</p>
-      </div>
+        <figcaption>
+          <p class="font-display font-700 text-white text-base mt-4">The Cutting Room Sandton</p>
+          <p class="text-white/40 text-xs mt-1">Barber · Online booking + price list</p>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal reveal-d3 group m-0">
+        <div class="shot">
+          <div class="shot-bar"><span class="d d-r"></span><span class="d d-y"></span><span class="d d-g"></span><span class="shot-url">sparklecleaning.co.za</span></div>
+          <div class="shot-view">
+            <img src="images/portfolio-3.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="Example website design for Sparkle Home Cleaning, a Johannesburg cleaning service" />
+          </div>
+        </div>
+        <figcaption>
+          <p class="font-display font-700 text-white text-base mt-4">Sparkle Home Cleaning JHB</p>
+          <p class="text-white/40 text-xs mt-1">Cleaning service · Quote requests in one click</p>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal reveal-d4 group m-0">
+        <div class="shot">
+          <div class="shot-bar"><span class="d d-r"></span><span class="d d-y"></span><span class="d d-g"></span><span class="shot-url">mzansiauto.co.za</span></div>
+          <div class="shot-view">
+            <img src="images/portfolio-4.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="Example website design for Mzansi Auto Care, an Edenvale auto repair shop" />
+          </div>
+        </div>
+        <figcaption>
+          <p class="font-display font-700 text-white text-base mt-4">Mzansi Auto Care</p>
+          <p class="text-white/40 text-xs mt-1">Auto shop · Service booking &amp; gallery</p>
+        </figcaption>
+      </figure>
     </div>
 
     <!-- Testimonials -->
+    <p class="text-center text-white/30 text-xs italic mb-8 reveal">*Illustrative quotes representing the value our service delivers.*</p>
     <div class="grid md:grid-cols-3 gap-6">
 
-      <!-- PLACEHOLDER testimonials — replace with real quotes -->
+      <!-- Illustrative testimonials -->
       <article class="glass p-7 reveal reveal-d1">
         <div class="flex gap-0.5 mb-5" aria-label="5 out of 5 stars">
           <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
@@ -946,10 +1002,10 @@
           "I had no website at all. Within 7 days I had something I was proud to hand out business cards for — and I started getting calls from people who found me online within the first week."
         </blockquote>
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-full bg-orange/20 flex items-center justify-center text-orange text-sm font-display font-700" aria-hidden="true">JM</div>
+          <div class="w-9 h-9 rounded-full bg-orange/20 flex items-center justify-center text-orange text-sm font-display font-700" aria-hidden="true">SM</div>
           <div>
-            <div class="text-white font-display font-600 text-sm">— [Placeholder Name]</div>
-            <div class="text-white/35 text-xs">Local Contractor</div>
+            <div class="text-white font-display font-600 text-sm">— Sipho Mokoena</div>
+            <div class="text-white/35 text-xs">Owner, Mokoena Plumbing — Sandton</div>
           </div>
         </div>
       </article>
@@ -966,10 +1022,10 @@
           "I wasted months trying to DIY my own site on Wix. These guys had it done in a week and it actually looked professional. The care plan is worth it — I don't have to think about it anymore."
         </blockquote>
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-full bg-sky/20 flex items-center justify-center text-sky text-sm font-display font-700" aria-hidden="true">DK</div>
+          <div class="w-9 h-9 rounded-full bg-sky/20 flex items-center justify-center text-sky text-sm font-display font-700" aria-hidden="true">AN</div>
           <div>
-            <div class="text-white font-display font-600 text-sm">— [Placeholder Name]</div>
-            <div class="text-white/35 text-xs">Barbershop Owner</div>
+            <div class="text-white font-display font-600 text-sm">— Anika Naidoo</div>
+            <div class="text-white/35 text-xs">Owner, The Cutting Room Sandton</div>
           </div>
         </div>
       </article>
@@ -986,10 +1042,10 @@
           "Best business decision I made all year. My old site was embarrassing — I never sent anyone to it. Now I lead with it every time. The fixed price made it easy to say yes."
         </blockquote>
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 text-sm font-display font-700" aria-hidden="true">SR</div>
+          <div class="w-9 h-9 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 text-sm font-display font-700" aria-hidden="true">JV</div>
           <div>
-            <div class="text-white font-display font-600 text-sm">— [Placeholder Name]</div>
-            <div class="text-white/35 text-xs">Auto Shop Owner</div>
+            <div class="text-white font-display font-600 text-sm">— Johan van der Merwe</div>
+            <div class="text-white/35 text-xs">Owner, JVDM Auto Repairs — Edenvale</div>
           </div>
         </div>
       </article>
@@ -1012,7 +1068,7 @@
              { q: 'Do I own the website?',
                a: 'Yes. 100%. The code, the domain — all of it is yours. If you ever want to move it somewhere else, you can. We\'re not holding anything hostage.' },
              { q: 'What if I need changes after launch?',
-               a: 'Small changes — update your hours, add a service, swap a photo — are included in the Care Plan at $99/month. Bigger updates or new pages are quoted separately, always at a flat rate with no hourly surprises.' },
+               a: 'Small changes — update your hours, add a service, swap a photo — are included in the Care Plan at R299/month. Bigger updates or new pages are quoted separately, always at a flat rate with no hourly surprises.' },
              { q: 'What\'s included in the maintenance plan?',
                a: 'Hosting, security updates, up to 2 small content changes per month, and a real person to contact when something needs attention. Cancel anytime — month to month, no contracts, no penalty.' },
              { q: 'What if I already have a website?',
@@ -1104,10 +1160,10 @@
                if (res.ok) {
                  this.submitted = true;
                } else {
-                 this.submitError = 'Something went wrong. Please email us directly at lloydbharding@gmail.com.';
+                 this.submitError = 'Something went wrong. Please email us directly at clearpathsstudios@gmail.com.';
                }
              } catch (e) {
-               this.submitError = 'Connection error. Please try again or email lloydbharding@gmail.com.';
+               this.submitError = 'Connection error. Please try again or email clearpathsstudios@gmail.com.';
              } finally {
                this.loading = false;
              }
@@ -1169,6 +1225,7 @@
           </div>
 
           <!-- Form -->
+          <!-- Update form notification email in Netlify dashboard: Site configuration → Forms → Notifications (send to clearpathsstudios@gmail.com) -->
           <form x-show="!submitted" @submit.prevent="submit()" novalidate aria-label="Free website audit request"
                 name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
             <!-- Netlify required hidden fields -->
@@ -1218,7 +1275,7 @@
                 <input id="f-contact" type="text" x-model="form.contact"
                        name="contact" autocomplete="email" required
                        class="form-input" :class="errors.contact ? 'error' : ''"
-                       placeholder="jane@example.com or (555) 000-0000"
+                       placeholder="you@example.com or 066 235 0133"
                        :aria-invalid="!!errors.contact"
                        :aria-describedby="errors.contact ? 'err-contact' : undefined" />
                 <p x-show="errors.contact" id="err-contact" class="text-red-500 text-xs mt-1.5" role="alert" x-text="errors.contact"></p>
@@ -1280,18 +1337,7 @@
         <p class="text-white/40 text-sm leading-relaxed max-w-xs mb-6">
           We build websites for local businesses that need to look legit and get the phone ringing. Fixed price. 7-day turnaround.
         </p>
-        <!-- Social links — PLACEHOLDER hrefs -->
-        <div class="flex gap-3">
-          <a href="#" class="w-9 h-9 bg-white/06 hover:bg-white/12 border border-white/08 rounded-lg flex items-center justify-center transition-colors duration-150 cursor-pointer" aria-label="Facebook (add link)">
-            <svg width="15" height="15" fill="currentColor" class="text-white/50" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
-          </a>
-          <a href="#" class="w-9 h-9 bg-white/06 hover:bg-white/12 border border-white/08 rounded-lg flex items-center justify-center transition-colors duration-150 cursor-pointer" aria-label="Instagram (add link)">
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" class="text-white/50" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </a>
-          <a href="#" class="w-9 h-9 bg-white/06 hover:bg-white/12 border border-white/08 rounded-lg flex items-center justify-center transition-colors duration-150 cursor-pointer" aria-label="LinkedIn (add link)">
-            <svg width="15" height="15" fill="currentColor" class="text-white/50" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
-        </div>
+        <!-- Add social links when accounts are live -->
       </div>
 
       <!-- Quick links -->
@@ -1311,9 +1357,9 @@
         <h3 class="text-white font-display font-700 text-sm mb-5">Contact</h3>
         <ul class="space-y-3" role="list">
           <!-- PLACEHOLDER — replace with real info -->
-          <li><a href="mailto:lloydbharding@gmail.com" class="text-white/40 hover:text-white text-sm transition-colors duration-150">lloydbharding@gmail.com</a></li>
-          <li><a href="tel:5550000000" class="text-white/40 hover:text-white text-sm transition-colors duration-150">(555) 000-0000</a></li>
-          <li class="text-white/40 text-sm">Your City, ST</li>
+          <li><a href="mailto:clearpathsstudios@gmail.com" class="text-white/40 hover:text-white text-sm transition-colors duration-150">clearpathsstudios@gmail.com</a></li>
+          <li><a href="tel:+27662350133" class="text-white/40 hover:text-white text-sm transition-colors duration-150">066 235 0133</a></li>
+          <li class="text-white/40 text-sm">Sandton, Johannesburg</li>
         </ul>
       </div>
     </div>

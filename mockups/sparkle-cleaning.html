@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sparkle Home Cleaning — JHB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#0FB5AE; --teal-d:#0A9089; --teal-l:#E6FAF8; --navy:#0F2E33;
+    --ink:#173A3F; --muted:#5E7C80; --line:#D7EEEC; --sun:#FFC23C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.disp{font-family:'Poppins',sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .eyebrow{color:var(--teal-d);font-weight:700;letter-spacing:.1em;font-size:.78rem;text-transform:uppercase}
+  /* nav */
+  header{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 1px 0 var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .mk{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--teal),var(--teal-d));display:grid;place-items:center;box-shadow:0 8px 18px rgba(15,181,174,.34)}
+  .brand .mk svg{width:24px;height:24px;color:#fff}
+  .brand b{font-family:'Poppins';font-weight:800;font-size:1.32rem;color:var(--navy)}
+  .brand span{display:block;color:var(--teal-d);font-size:.64rem;font-weight:700;letter-spacing:.12em}
+  .nav nav{display:flex;gap:30px;align-items:center}
+  .nav nav a{color:#436064;text-decoration:none;font-weight:600;font-size:.88rem}
+  .book{background:var(--teal);color:#fff;padding:13px 26px;border-radius:99px;font-weight:700;font-size:.9rem;box-shadow:0 8px 18px rgba(15,181,174,.3)}
+  /* hero */
+  .hero{background:linear-gradient(180deg,var(--teal-l),#fff)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;padding:72px 40px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--teal-d);padding:8px 16px;border-radius:99px;font-weight:600;font-size:.8rem;margin-bottom:22px;box-shadow:0 4px 14px rgba(15,46,51,.06)}
+  .pill .st{color:var(--sun)}
+  .hero h1{font-family:'Poppins';font-weight:800;font-size:4rem;line-height:1.04;color:var(--navy);margin-bottom:20px}
+  .hero h1 span{color:var(--teal-d)}
+  .hero p{font-size:1.16rem;color:var(--muted);line-height:1.65;max-width:30rem;margin-bottom:30px}
+  .btns{display:flex;gap:15px;align-items:center}
+  .btn-t{background:var(--teal);color:#fff;padding:16px 32px;border-radius:99px;font-weight:700;font-size:1rem;text-decoration:none;box-shadow:0 12px 26px rgba(15,181,174,.34)}
+  .btn-w{background:#fff;color:var(--navy);border:1.5px solid var(--line);padding:15px 30px;border-radius:99px;font-weight:700;font-size:1rem;text-decoration:none}
+  .hero-vis{position:relative}
+  .hero-vis .big{aspect-ratio:1/1;border-radius:28px;background:
+     radial-gradient(circle at 32% 30%,#7FE3DD,transparent 55%),
+     linear-gradient(150deg,var(--teal),var(--teal-d));position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(15,181,174,.3)}
+  .hero-vis .big .bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.22)}
+  .hero-vis .b1{width:120px;height:120px;top:40px;right:50px}.hero-vis .b2{width:70px;height:70px;bottom:70px;left:46px}.hero-vis .b3{width:40px;height:40px;top:140px;left:70px}
+  .hero-vis .spark{position:absolute;inset:0;display:grid;place-items:center}
+  .hero-vis .spark svg{width:130px;height:130px;color:#fff;opacity:.95}
+  .hero-vis .float{position:absolute;background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 16px 34px rgba(15,46,51,.16);display:flex;align-items:center;gap:12px}
+  .hero-vis .f-top{top:30px;left:-26px}
+  .hero-vis .f-bot{bottom:34px;right:-22px}
+  .hero-vis .float .ic{width:38px;height:38px;border-radius:10px;background:var(--teal-l);display:grid;place-items:center;color:var(--teal-d)}
+  .hero-vis .float .ic svg{width:20px;height:20px}
+  .hero-vis .float b{font-family:'Poppins';font-size:.92rem;color:var(--navy);display:block}
+  .hero-vis .float small{color:var(--muted);font-size:.74rem}
+  /* services */
+  section.pad{padding:84px 0}
+  .center{text-align:center;max-width:40rem;margin:0 auto 50px}
+  .center h2{font-family:'Poppins';font-weight:800;font-size:2.8rem;color:var(--navy);margin-top:10px}
+  .center p{color:var(--muted);font-size:1.06rem;margin-top:12px;line-height:1.6}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 22px;text-align:center;transition:.2s}
+  .svc .ic{width:60px;height:60px;border-radius:16px;background:var(--teal-l);display:grid;place-items:center;margin:0 auto 16px;color:var(--teal-d)}
+  .svc .ic svg{width:28px;height:28px}
+  .svc h3{font-family:'Poppins';font-weight:700;font-size:1.12rem;color:var(--navy);margin-bottom:7px}
+  .svc p{color:var(--muted);font-size:.88rem;line-height:1.55}
+  /* pricing */
+  .pricebg{background:var(--teal-l)}
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+  .tier{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px 28px;position:relative}
+  .tier.pop{border:2px solid var(--teal);box-shadow:0 24px 50px rgba(15,181,174,.22);transform:translateY(-8px)}
+  .tier .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;font-weight:700;font-size:.72rem;padding:6px 16px;border-radius:99px;letter-spacing:.04em}
+  .tier h3{font-family:'Poppins';font-weight:700;font-size:1.3rem;color:var(--navy)}
+  .tier .sub{color:var(--muted);font-size:.85rem;margin-bottom:16px}
+  .tier .price{font-family:'Poppins';font-weight:800;font-size:2.8rem;color:var(--navy);line-height:1}
+  .tier .price small{font-size:.9rem;color:var(--muted);font-weight:600}
+  .tier ul{list-style:none;margin:20px 0 24px;display:flex;flex-direction:column;gap:11px}
+  .tier li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:#3a585c}
+  .tier li svg{width:18px;height:18px;color:var(--teal);flex-shrink:0;margin-top:1px}
+  .tier .pick{display:block;text-align:center;padding:13px;border-radius:99px;font-weight:700;text-decoration:none;font-size:.92rem}
+  .tier .pick.solid{background:var(--teal);color:#fff;box-shadow:0 10px 22px rgba(15,181,174,.3)}
+  .tier .pick.out{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+  /* cta */
+  .cta{background:linear-gradient(120deg,var(--teal),var(--teal-d));color:#fff}
+  .cta .wrap{text-align:center;padding:70px 40px}
+  .cta h2{font-family:'Poppins';font-weight:800;font-size:2.7rem;margin-bottom:12px}
+  .cta p{color:#D6F7F4;font-size:1.08rem;margin-bottom:28px}
+  .cta .btn-w{background:#fff;color:var(--teal-d)}
+  footer{background:var(--navy);color:#9FC2C5;font-size:.85rem}
+  footer .wrap{padding:32px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.6 3.8L18 8l-3 2.8.8 4.2L12 13l-3.8 2 .8-4.2L6 8l4.4-1.2z" stroke-linejoin="round"/></svg></div>
+      <div><b>Sparkle</b><span>HOME CLEANING · JHB</span></div>
+    </div>
+    <nav>
+      <a href="#">Services</a><a href="#">Pricing</a><a href="#">Areas</a><a href="#">Reviews</a>
+      <a href="#" class="book">Book a Clean</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><span class="st">★★★★★</span> Loved by 300+ Joburg homes</span>
+      <h1>A spotless home,<br><span>without the stress.</span></h1>
+      <p>Trusted, vetted cleaners for homes and offices across Sandton, Randburg and Fourways. Book online in under a minute — we bring everything.</p>
+      <div class="btns">
+        <a href="#" class="btn-t">Book a Clean →</a>
+        <a href="#" class="btn-w">Get a Free Quote</a>
+      </div>
+    </div>
+    <div class="hero-vis">
+      <div class="big">
+        <span class="bub b1"></span><span class="bub b2"></span><span class="bub b3"></span>
+        <div class="spark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.8 4.6L18.5 9l-3.4 3.2.9 4.8L12 14.6 8 17l.9-4.8L5.5 9l4.7-1.4z" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="float f-top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>Vetted & insured</b><small>Background-checked staff</small></div></div>
+      <div class="float f-bot"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 6v6l4 2" stroke-linecap="round"/><circle cx="12" cy="12" r="9"/></svg></div><div><b>Same-week slots</b><small>Book for tomorrow</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad wrap">
+  <div class="center">
+    <span class="eyebrow">What We Clean</span>
+    <h2>One team for every clean</h2>
+    <p>Regular, deep or once-off — pick what you need and we'll handle the rest.</p>
+  </div>
+  <div class="grid4">
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M6 21V9l6-5 6 5v12" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Home Cleaning</h3><p>Weekly or bi-weekly visits that keep your place fresh.</p></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round"/></svg></div><h3>Deep Clean</h3><p>Top-to-bottom detail for move-ins and spring cleans.</p></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 18l5-4 4 3 4-5 5 6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Office Cleaning</h3><p>After-hours cleaning that keeps your team healthy.</p></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18" stroke-linecap="round"/></svg></div><h3>Once-Off</h3><p>Hosting? Moving? Book a single sparkle, no commitment.</p></div>
+  </div>
+</section>
+
+<section class="pad pricebg">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Simple Pricing</span>
+      <h2>Choose your clean</h2>
+      <p>Transparent rates. No call-out fees, no hidden extras.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Tidy-Up</h3><div class="sub">Studio & 1-bed homes</div>
+        <div class="price">R349<small> / visit</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 3 hours</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Kitchen & bathrooms</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>All supplies included</li>
+        </ul>
+        <a href="#" class="pick out">Book Tidy-Up</a>
+      </div>
+      <div class="tier pop">
+        <span class="tag">MOST POPULAR</span>
+        <h3>Full Home</h3><div class="sub">2–3 bed homes</div>
+        <div class="price">R549<small> / visit</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 5 hours</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Every room, inside & out</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Same cleaner each visit</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Free re-clean guarantee</li>
+        </ul>
+        <a href="#" class="pick solid">Book Full Home</a>
+      </div>
+      <div class="tier">
+        <h3>Deep Clean</h3><div class="sub">Move-in / once-off</div>
+        <div class="price">R899<small> / visit</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 8 hours</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Inside ovens & cupboards</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Windows & skirtings</li>
+        </ul>
+        <a href="#" class="pick out">Book Deep Clean</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready for a spotless home?</h2>
+    <p>Book online in under a minute. We'll do the rest.</p>
+    <a href="#" class="btn-w">Book a Clean Now →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Sparkle Home Cleaning · Serving Sandton, Randburg & Fourways</div>
+    <div>hello@sparklecleaning.co.za · 087 550 0144</div>
+  </div>
+</footer>
+</body>
+</html>

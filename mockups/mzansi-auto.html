@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mzansi Auto Care — Edenvale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char:#15171C; --char-2:#1E2129; --steel:#2A2E38; --red:#E11D2A; --red-d:#B5141F;
+    --ink:#E8EAEE; --muted:#9AA1AE; --line:#2C313C; --bg:#0F1115;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.disp{font-family:'Rajdhani',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+  .eyebrow{color:var(--red);font-weight:700;letter-spacing:.2em;font-size:.78rem;font-family:'Rajdhani';font-size:.95rem}
+  /* nav */
+  header{position:sticky;top:0;z-index:10;background:var(--char);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .mk{width:46px;height:46px;background:var(--red);border-radius:10px;display:grid;place-items:center;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%)}
+  .brand .mk svg{width:25px;height:25px;color:#fff}
+  .brand b{font-family:'Rajdhani';font-weight:700;font-size:1.55rem;color:#fff;line-height:.9}
+  .brand span{display:block;color:var(--red);font-size:.62rem;letter-spacing:.26em;font-weight:700;font-family:'Inter'}
+  .nav nav{display:flex;gap:28px;align-items:center}
+  .nav nav a{color:#B8BFCC;text-decoration:none;font-weight:600;font-size:.86rem}
+  .book{background:var(--red);color:#fff;padding:13px 26px;border-radius:7px;font-family:'Rajdhani';font-weight:700;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:
+     linear-gradient(100deg,var(--char) 0%,var(--char-2) 55%,#22262f 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background:
+     repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 26px);opacity:.5}
+  .hero::after{content:"";position:absolute;right:-6%;top:0;bottom:0;width:46%;
+     background:linear-gradient(115deg,transparent,rgba(225,29,42,.16));clip-path:polygon(28% 0,100% 0,100% 100%,0 100%)}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;gap:46px;align-items:center;padding:74px 40px}
+  .tagpill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#C7CEDA;padding:8px 16px;font-size:.76rem;font-weight:600;letter-spacing:.06em;border-radius:6px;margin-bottom:22px}
+  .tagpill i{width:8px;height:8px;background:var(--red);border-radius:99px}
+  .hero h1{font-family:'Rajdhani';font-weight:700;font-size:4.8rem;line-height:.92;color:#fff;margin-bottom:18px}
+  .hero h1 em{color:var(--red);font-style:normal}
+  .hero p{color:var(--muted);font-size:1.14rem;line-height:1.6;max-width:30rem;margin-bottom:32px}
+  .btns{display:flex;gap:15px;align-items:center}
+  .btn-r{background:var(--red);color:#fff;padding:16px 34px;border-radius:7px;font-family:'Rajdhani';font-weight:700;font-size:1.2rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;box-shadow:0 12px 28px rgba(225,29,42,.36)}
+  .btn-o{border:1.5px solid #3a4150;color:#fff;padding:15px 30px;border-radius:7px;font-family:'Rajdhani';font-weight:700;font-size:1.2rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
+  .gauge{aspect-ratio:1/1;max-width:360px;margin-left:auto;border-radius:20px;background:
+     radial-gradient(circle at 50% 50%,#23272f,#14161b);border:1px solid var(--line);
+     display:grid;place-items:center;position:relative;box-shadow:inset 0 0 60px rgba(0,0,0,.5)}
+  .gauge .ring{width:74%;height:74%;border-radius:50%;border:10px solid #23272f;border-top-color:var(--red);border-right-color:var(--red);transform:rotate(45deg);position:relative;display:grid;place-items:center}
+  .gauge .ring .inner{transform:rotate(-45deg);text-align:center}
+  .gauge .ring .inner svg{width:64px;height:64px;color:var(--red)}
+  .gauge .ring .inner div{font-family:'Rajdhani';font-weight:700;color:#fff;font-size:1.1rem;letter-spacing:.1em;margin-top:6px}
+  /* trust */
+  .strip{background:var(--red)}
+  .strip .wrap{display:flex;justify-content:space-between;gap:18px;padding:16px 40px;flex-wrap:wrap}
+  .strip div{color:#fff;font-family:'Rajdhani';font-weight:700;font-size:1.05rem;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+  .strip svg{width:20px;height:20px}
+  /* services */
+  section.pad{padding:84px 0}
+  .h2{font-family:'Rajdhani';font-weight:700;font-size:3.2rem;color:#fff;margin:8px 0 12px}
+  .lead{color:var(--muted);font-size:1.06rem;max-width:38rem;line-height:1.6}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+  .svc{background:var(--char-2);border:1px solid var(--line);border-radius:14px;padding:28px 26px;position:relative;overflow:hidden}
+  .svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red)}
+  .svc .ic{width:54px;height:54px;border-radius:11px;background:rgba(225,29,42,.12);display:grid;place-items:center;margin-bottom:18px;color:var(--red)}
+  .svc .ic svg{width:27px;height:27px}
+  .svc h3{font-family:'Rajdhani';font-weight:700;font-size:1.5rem;color:#fff;margin-bottom:8px}
+  .svc p{color:var(--muted);font-size:.93rem;line-height:1.55}
+  .svc .price{margin-top:16px;font-family:'Rajdhani';font-weight:700;color:var(--red);font-size:1.15rem}
+  /* band */
+  .band{background:var(--char);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .band .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:50px 40px;text-align:center}
+  .band .n{font-family:'Rajdhani';font-weight:700;font-size:3.2rem;color:var(--red);line-height:1}
+  .band .l{color:var(--muted);font-size:.84rem;font-weight:600;margin-top:4px;letter-spacing:.04em}
+  /* cta */
+  .cta{background:linear-gradient(110deg,var(--red-d),var(--red))}
+  .cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:58px 40px;flex-wrap:wrap}
+  .cta h2{font-family:'Rajdhani';font-weight:700;font-size:3rem;color:#fff;line-height:.95;max-width:26rem}
+  .cta p{color:#FFD9DC;margin-top:8px;font-size:1.05rem}
+  .cta .box{background:var(--char);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:26px 30px;min-width:300px}
+  .cta .box small{color:var(--muted);font-weight:600;letter-spacing:.06em;font-size:.78rem}
+  .cta .box .ph{font-family:'Rajdhani';font-weight:700;font-size:2.2rem;color:#fff;line-height:1.1}
+  .cta .box .btn-r{display:block;text-align:center;margin-top:14px}
+  footer{background:#0A0B0E;color:#6E7785;font-size:.85rem}
+  footer .wrap{padding:32px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 13l2-5a3 3 0 013-2h8a3 3 0 013 2l2 5v5a1 1 0 01-1 1h-2a1 1 0 01-1-1v-1H7v1a1 1 0 01-1 1H4a1 1 0 01-1-1z" stroke-linejoin="round"/><circle cx="7.5" cy="14.5" r="1.2" fill="#fff"/><circle cx="16.5" cy="14.5" r="1.2" fill="#fff"/></svg></div>
+      <div><b>MZANSI AUTO CARE</b><span>EDENVALE · SINCE 2012</span></div>
+    </div>
+    <nav>
+      <a href="#">Services</a><a href="#">Pricing</a><a href="#">Brands</a><a href="#">Contact</a>
+      <a href="#" class="book">Book a Service</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tagpill"><i></i>RMI-accredited workshop</span>
+      <h1>Your car,<br><em>sorted right.</em></h1>
+      <p>Honest, expert servicing and repairs for all makes — petrol and diesel. No jargon, no overcharging. Just your car back on the road, properly.</p>
+      <div class="btns">
+        <a href="#" class="btn-r">Book a Service</a>
+        <a href="#" class="btn-o">Get a Quote</a>
+      </div>
+    </div>
+    <div class="gauge">
+      <div class="ring"><div class="inner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 100 20M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>FULL DIAGNOSTICS</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>All makes & models</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 2L3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z" stroke-linejoin="round"/></svg>12-month parts warranty</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 6v6l4 2" stroke-linecap="round"/><circle cx="12" cy="12" r="9"/></svg>Same-day collection</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 2v20M2 12h20" stroke-linecap="round"/></svg>Free courtesy check</div>
+  </div>
+</div>
+
+<section class="pad wrap">
+  <span class="eyebrow">OUR SERVICES</span>
+  <h2 class="h2">Everything under one roof</h2>
+  <p class="lead">From a quick service to a full engine rebuild — qualified techs, genuine parts, upfront pricing.</p>
+  <div class="grid3">
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l4 4-8 8H6v-4z" stroke-linejoin="round"/><path d="M14 6l2-2 4 4-2 2" stroke-linejoin="round"/></svg></div><h3>Major & Minor Service</h3><p>Oil, filters, plugs and a 50-point inspection to manufacturer spec.</p><div class="price">From R1,290</div></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg></div><h3>Diagnostics</h3><p>Engine light on? We plug in and tell you exactly what's wrong.</p><div class="price">From R450</div></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Brakes & Clutch</h3><p>Pads, discs and clutch kits fitted with a 12-month warranty.</p><div class="price">From R890</div></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 8V6a2 2 0 012-2h6a2 2 0 012 2v2" stroke-linecap="round"/></svg></div><h3>Tyres & Alignment</h3><p>New tyres, balancing and laser wheel alignment while you wait.</p><div class="price">From R350</div></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17h16M6 17l1-5h10l1 5M8 12V8h8v4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Auto Electrical</h3><p>Batteries, alternators, starters and wiring faults diagnosed fast.</p><div class="price">From R550</div></div>
+    <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Roadworthy Prep</h3><p>We prep, test and sort your car for its roadworthy certificate.</p><div class="price">From R650</div></div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <div><div class="n">12+</div><div class="l">Years on the road</div></div>
+    <div><div class="n">9,000+</div><div class="l">Cars serviced</div></div>
+    <div><div class="n">4.8★</div><div class="l">Google rating</div></div>
+    <div><div class="n">12mo</div><div class="l">Parts warranty</div></div>
+  </div>
+</div>
+
+<section class="cta">
+  <div class="wrap">
+    <div>
+      <h2>Book your car in today.</h2>
+      <p>Drop-off, collection or wait-in-comfort — your choice.</p>
+    </div>
+    <div class="box">
+      <small>WORKSHOP DIRECT LINE</small>
+      <div class="ph">011 452 0177</div>
+      <a href="#" class="btn-r">Book a Service Online</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Mzansi Auto Care · 14 Herman Road, Edenvale</div>
+    <div>service@mzansiauto.co.za · 011 452 0177</div>
+  </div>
+</footer>
+</body>
+</html>
